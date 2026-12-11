@@ -1,0 +1,45 @@
+.floral-brand {
+  color: #d6336c !important;
+  letter-spacing: -0.5px;
+}
+
+.floral-badge {
+  background-color: #d6336c;
+  font-size: 0.7rem;
+}
+
+.btn-floral-primary {
+  background-color: #d6336c;
+  border-color: #d6336c;
+  color: #ffffff;
+}
+
+.btn-floral-primary:hover,
+.btn-floral-primary:focus {
+  background-color: #b82559;
+  border-color: #b82559;
+  color: #ffffff;
+}
+
+.btn-floral-outline {
+  background-color: transparent;
+  border: 1.5px solid #d6336c;
+  color: #d6336c;
+}
+
+.btn-floral-outline:hover {
+  background-color: #d6336c;
+  color: #ffffff;
+}
+
+.navbar-nav .nav-link.active {
+  color: #d6336c !important;
+}
+
+.footer-link:hover {
+  color: #d6336c !important;
+}
+
+.transition-all {
+  transition: all 0.2s ease-in-out;
+}

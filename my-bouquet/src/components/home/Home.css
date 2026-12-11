@@ -1,0 +1,70 @@
+.hero-section {
+  background: linear-gradient(135deg, #fff5f8 0%, #ffffff 100%);
+}
+
+.hero-tag {
+  background-color: #ffe3ec;
+  color: #d6336c;
+  font-weight: 600;
+}
+
+.floral-text {
+  color: #d6336c;
+}
+
+.floral-pill {
+  background-color: #d6336c;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.hero-image {
+  max-height: 430px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.category-card {
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(214, 51, 108, 0.12) !important;
+}
+
+.category-img-wrapper {
+  height: 170px;
+  overflow: hidden;
+}
+
+.category-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-img {
+  transform: scale(1.06);
+}
+
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-img-wrapper {
+  height: 220px;
+  overflow: hidden;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
