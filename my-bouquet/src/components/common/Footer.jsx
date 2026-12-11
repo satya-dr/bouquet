@@ -32,6 +32,21 @@ const Footer = () => {
                   My Cart
                 </Link>
               </li>
+              <li>
+  <Link to="/track-order" className="text-decoration-none text-muted footer-link">
+    Track Order
+  </Link>
+</li>
+<li>
+  <Link to="/bulk-orders" className="text-decoration-none text-muted footer-link">
+    Bulk & Return Gifts
+  </Link>
+</li>
+<li>
+  <Link to="/admin" className="text-decoration-none text-muted footer-link">
+    Seller Admin
+  </Link>
+</li>
             </ul>
           </div>
 
@@ -53,6 +68,7 @@ const Footer = () => {
                   Wedding Bouquets
                 </Link>
               </li>
+              
             </ul>
           </div>
 

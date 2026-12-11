@@ -5,34 +5,33 @@ import './Home.css';
 const categories = [
   {
     id: 1,
-    title: 'Birthday',
-    slug: 'birthday',
-    count: '24 Bouquets',
-    image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80',
+    title: 'Wool Bouquets',
+    slug: 'bouquets',
+    count: '16 Designs',
+    image: 'https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=400&q=80',
   },
   {
     id: 2,
-    title: 'Anniversary',
-    slug: 'anniversary',
-    count: '18 Bouquets',
-    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80',
+    title: 'Flower Keychains',
+    slug: 'keychains',
+    count: '22 Designs',
+    image: 'https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&w=400&q=80',
   },
   {
     id: 3,
-    title: 'Wedding',
-    slug: 'wedding',
-    count: '15 Bouquets',
-    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=400&q=80',
+    title: 'Single Wool Stems',
+    slug: 'single-stems',
+    count: '12 Designs',
+    image: 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=400&q=80',
   },
   {
     id: 4,
-    title: 'Luxury Roses',
-    slug: 'roses',
-    count: '30 Bouquets',
-    image: 'https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?auto=format&fit=crop&w=400&q=80',
+    title: 'Car & Bag Charms',
+    slug: 'charms',
+    count: '14 Designs',
+    image: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=400&q=80',
   },
 ];
-
 const CategorySlider = () => {
   const navigate = useNavigate();
 

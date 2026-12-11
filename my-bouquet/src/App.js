@@ -1,27 +1,29 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useCart } from './context/CartContext';
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
-import HeroBanner from './components/home/HeroBanner';
-import CategorySlider from './components/home/CategorySlider';
-import FeaturedBouquets from './components/home/FeaturedBouquets';
+import Home from './pages/Home';
+import Shop from './pages/Shop';
+import ProductDetails from './pages/ProductDetails';
+import Cart from './pages/Cart';
+import OrderSuccess from './pages/OrderSuccess';
+import TrackOrder from './pages/TrackOrder';
+import BulkOrders from './pages/BulkOrders';
+import AdminLogin from './pages/AdminLogin';
+import AdminDashboard from './pages/AdminDashboard';
+import CustomerAuth from './pages/CustomerAuth';
+import CustomerProfile from './pages/CustomerProfile';
 
 function App() {
-  const [cart, setCart] = useState([]);
-
-  const handleAddToCart = (item) => {
-    setCart((prevCart) => {
-      const existingItem = prevCart.find((i) => i.id === item.id);
-      if (existingItem) {
-        return prevCart.map((i) =>
-          i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
-        );
-      }
-      return [...prevCart, { ...item, quantity: 1 }];
-    });
-  };
-
-  const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const {
+    cart,
+    addToCart,
+    updateQuantity,
+    removeItem,
+    clearCart,
+    totalCartItems,
+  } = useCart();
 
   return (
     <BrowserRouter>
@@ -29,34 +31,30 @@ function App() {
 
       <main className="min-vh-100">
         <Routes>
+          <Route path="/" element={<Home onAddToCart={addToCart} />} />
+          <Route path="/shop" element={<Shop onAddToCart={addToCart} />} />
           <Route
-            path="/"
-            element={
-              <>
-                <HeroBanner />
-                <CategorySlider />
-                <FeaturedBouquets onAddToCart={handleAddToCart} />
-              </>
-            }
-          />
-          <Route
-            path="/shop"
-            element={
-              <div className="container py-5 text-center">
-                <h2>Shop All Bouquets</h2>
-                <p className="text-muted">Shop page components coming next.</p>
-              </div>
-            }
+            path="/product/:id"
+            element={<ProductDetails onAddToCart={addToCart} />}
           />
           <Route
             path="/cart"
             element={
-              <div className="container py-5 text-center">
-                <h2>Your Cart ({totalCartItems} items)</h2>
-                <p className="text-muted">Cart page components coming next.</p>
-              </div>
+              <Cart
+                cart={cart}
+                onUpdateQuantity={updateQuantity}
+                onRemoveItem={removeItem}
+                onClearCart={clearCart}
+              />
             }
           />
+          <Route path="/order-success" element={<OrderSuccess />} />
+          <Route path="/track-order" element={<TrackOrder />} />
+          <Route path="/bulk-orders" element={<BulkOrders />} />
+          <Route path="/login" element={<CustomerAuth />} />
+          <Route path="/profile" element={<CustomerProfile />} />
+          <Route path="/admin" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
         </Routes>
       </main>
 

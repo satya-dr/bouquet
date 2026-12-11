@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import './Common.css';
 
 const Navbar = ({ cartCount = 0 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const { customer } = useAuth();
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -12,6 +16,17 @@ const Navbar = ({ cartCount = 0 }) => {
       navigate(`/shop?search=${encodeURIComponent(searchQuery.trim())}`);
       setSearchQuery('');
     }
+  };
+
+  const isNavActive = (path, category = null) => {
+    if (path === '/') {
+      return location.pathname === '/';
+    }
+    if (location.pathname !== path) {
+      return false;
+    }
+    const currentCategory = new URLSearchParams(location.search).get('category');
+    return currentCategory === category;
   };
 
   return (
@@ -23,7 +38,21 @@ const Navbar = ({ cartCount = 0 }) => {
 
         <div className="d-flex align-items-center order-lg-3 gap-3">
           <Link to="/cart" className="position-relative text-dark text-decoration-none fs-5">
-            🛒
+            🛒{customer ? (
+  <Link
+    to="/profile"
+    className="btn btn-sm btn-floral-outline rounded-pill px-3 fw-semibold"
+  >
+    Hi, {customer.name.split(' ')[0]}
+  </Link>
+) : (
+  <Link
+    to="/login"
+    className="btn btn-sm btn-floral-primary rounded-pill px-3 fw-semibold"
+  >
+    Login
+  </Link>
+)}
             {cartCount > 0 && (
               <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill floral-badge">
                 {cartCount}
@@ -47,24 +76,44 @@ const Navbar = ({ cartCount = 0 }) => {
         <div className="collapse navbar-collapse order-lg-2" id="mainNavbar">
           <ul className="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
             <li className="nav-item">
-              <NavLink className="nav-link fw-medium" to="/">
+              <Link
+                className={`nav-link fw-medium ${isNavActive('/') ? 'active' : ''}`}
+                to="/"
+              >
                 Home
-              </NavLink>
+              </Link>
             </li>
             <li className="nav-item">
-              <NavLink className="nav-link fw-medium" to="/shop">
-                All Bouquets
-              </NavLink>
+              <Link
+                className={`nav-link fw-medium ${isNavActive('/shop', null) ? 'active' : ''}`}
+                to="/shop"
+              >
+                All Crafts
+              </Link>
             </li>
             <li className="nav-item">
-              <NavLink className="nav-link fw-medium" to="/shop?occasion=birthday">
-                Birthday
-              </NavLink>
+              <Link
+                className={`nav-link fw-medium ${isNavActive('/shop', 'bouquets') ? 'active' : ''}`}
+                to="/shop?category=bouquets"
+              >
+                Wool Bouquets
+              </Link>
             </li>
             <li className="nav-item">
-              <NavLink className="nav-link fw-medium" to="/shop?occasion=anniversary">
-                Anniversary
-              </NavLink>
+              <Link
+                className={`nav-link fw-medium ${isNavActive('/shop', 'keychains') ? 'active' : ''}`}
+                to="/shop?category=keychains"
+              >
+                Keychains
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link
+                className={`nav-link fw-medium ${isNavActive('/shop', 'single-stems') ? 'active' : ''}`}
+                to="/shop?category=single-stems"
+              >
+                Single Stems
+              </Link>
             </li>
           </ul>
 
@@ -73,7 +122,7 @@ const Navbar = ({ cartCount = 0 }) => {
               <input
                 type="text"
                 className="form-control rounded-start-pill border-end-0 ps-3"
-                placeholder="Search roses, lilies..."
+                placeholder="Search wool roses, keychains..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />

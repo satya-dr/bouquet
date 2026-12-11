@@ -12,26 +12,26 @@ const HeroBanner = () => {
         <div className="row align-items-center g-4">
           <div className="col-lg-6 text-center text-lg-start">
             <span className="badge rounded-pill hero-tag px-3 py-2 mb-3">
-              Same-Day & Midnight Delivery
-            </span>
-            <h1 className="display-5 fw-bold text-dark mb-3">
-              Fresh Handcrafted <span className="floral-text">Bouquets</span> for Every Moment
-            </h1>
-            <p className="lead text-muted mb-4">
-              Send farm-fresh roses, lilies, and exotic floral arrangements straight to your loved ones' doorstep with custom gift notes.
-            </p>
-            <div className="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
-              <Button variant="primary" size="lg" onClick={() => navigate('/shop')}>
-                Shop Now
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                onClick={() => navigate('/shop?occasion=birthday')}
-              >
-                Birthday Specials
-              </Button>
-            </div>
+  100% Handmade Crochet & Wool Crafts
+</span>
+<h1 className="display-5 fw-bold text-dark mb-3">
+  Everlasting <span className="floral-text">Wool Bouquets</span> & Cute Keychains
+</h1>
+<p className="lead text-muted mb-4">
+  Hand-knitted wool roses, sunflowers, flower keychains, and cozy yarn gifts that never wilt—crafted to last forever.
+</p>
+<div className="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+  <Button variant="primary" size="lg" onClick={() => navigate('/shop')}>
+    Explore Collection
+  </Button>
+  <Button
+    variant="outline"
+    size="lg"
+    onClick={() => navigate('/shop?category=keychains')}
+  >
+    Shop Keychains
+  </Button>
+</div>
           </div>
 
           <div className="col-lg-6 text-center">
