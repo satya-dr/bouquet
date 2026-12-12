@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Home.css';
+import aaa from '../cart/aaaaaa.jpeg'
 
 const categories = [
   {
@@ -8,7 +9,7 @@ const categories = [
     title: 'Wool Bouquets',
     slug: 'bouquets',
     count: '16 Designs',
-    image: 'https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=400&q=80',
+    image: aaa,
   },
   {
     id: 2,

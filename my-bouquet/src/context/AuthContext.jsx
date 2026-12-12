@@ -22,7 +22,6 @@ export const AuthProvider = ({ children }) => {
         localStorage.removeItem('bouquet_current_customer');
       }
     } catch {
-      // Ignore storage errors
     }
   }, [customer]);
 
