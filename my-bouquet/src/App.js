@@ -14,6 +14,7 @@ import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 import CustomerAuth from './pages/CustomerAuth';
 import CustomerProfile from './pages/CustomerProfile';
+import MyOrders from './pages/MyOrders';
 
 function App() {
   const {
@@ -50,6 +51,7 @@ function App() {
           />
           <Route path="/order-success" element={<OrderSuccess />} />
           <Route path="/track-order" element={<TrackOrder />} />
+          <Route path="/my-orders" element={<MyOrders />} />
           <Route path="/bulk-orders" element={<BulkOrders />} />
           <Route path="/login" element={<CustomerAuth />} />
           <Route path="/profile" element={<CustomerProfile />} />

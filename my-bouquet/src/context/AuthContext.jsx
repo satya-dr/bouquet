@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import API_BASE_URL from '../services/api';
 
 const AuthContext = createContext();
 
@@ -22,58 +23,78 @@ export const AuthProvider = ({ children }) => {
         localStorage.removeItem('bouquet_current_customer');
       }
     } catch {
+      // Ignore storage errors
     }
   }, [customer]);
 
-  const registerCustomer = ({ name, phone, email, password, city = '', pincode = '' }) => {
-    const users = JSON.parse(localStorage.getItem('bouquet_customers') || '[]');
-    const exists = users.find((u) => u.phone === phone.trim());
-    if (exists) {
-      return { success: false, message: 'An account with this phone number already exists.' };
+  const registerCustomer = async ({ name, phone, email, password, city = '', pincode = '' }) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, email, password, city, pincode }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setCustomer(data.customer);
+        return { success: true };
+      }
+      return { success: false, message: data.message || 'Registration failed.' };
+    } catch {
+      return { success: false, message: 'Cannot connect to server.' };
     }
-
-    const newUser = {
-      id: `CUST-${Date.now()}`,
-      name: name.trim(),
-      phone: phone.trim(),
-      email: email.trim(),
-      password,
-      address: '',
-      city: city.trim(),
-      pincode: pincode.trim(),
-    };
-
-    localStorage.setItem('bouquet_customers', JSON.stringify([newUser, ...users]));
-    const { password: _, ...safeUser } = newUser;
-    setCustomer(safeUser);
-    return { success: true };
   };
 
-  const loginCustomer = (phone, password) => {
-    const users = JSON.parse(localStorage.getItem('bouquet_customers') || '[]');
-    const matched = users.find(
-      (u) => u.phone === phone.trim() && u.password === password
-    );
-
-    if (!matched) {
-      return { success: false, message: 'Invalid phone number or password.' };
+  const loginCustomer = async (phone, password) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone, password }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setCustomer(data.customer);
+        return { success: true };
+      }
+      return { success: false, message: data.message || 'Login failed.' };
+    } catch {
+      return { success: false, message: 'Cannot connect to server.' };
     }
-
-    const { password: _, ...safeUser } = matched;
-    setCustomer(safeUser);
-    return { success: true };
   };
 
-  const updateCustomerAddress = (addressData) => {
+  const resetCustomerPassword = async ({ phone, name, newPassword }) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/auth/reset-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone, name, newPassword }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        return { success: true, message: data.message };
+      }
+      return { success: false, message: data.message || 'Password reset failed.' };
+    } catch {
+      return { success: false, message: 'Cannot connect to server.' };
+    }
+  };
+
+  const updateCustomerAddress = async (addressData) => {
     if (!customer) return;
-    const updatedCustomer = { ...customer, ...addressData };
-    setCustomer(updatedCustomer);
-
-    const users = JSON.parse(localStorage.getItem('bouquet_customers') || '[]');
-    const updatedUsers = users.map((u) =>
-      u.id === customer.id ? { ...u, ...addressData } : u
-    );
-    localStorage.setItem('bouquet_customers', JSON.stringify(updatedUsers));
+    try {
+      const res = await fetch(`${API_BASE_URL}/auth/address/${customer.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(addressData),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setCustomer({ ...customer, ...addressData });
+      }
+    } catch {
+      // Ignore network errors
+    }
   };
 
   const logoutCustomer = () => {
@@ -86,6 +107,7 @@ export const AuthProvider = ({ children }) => {
         customer,
         registerCustomer,
         loginCustomer,
+        resetCustomerPassword,
         updateCustomerAddress,
         logoutCustomer,
       }}

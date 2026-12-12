@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import bouquetsData from '../data/bouquetsData';
+import API_BASE_URL from '../services/api';
 import Button from '../components/common/Button';
+import '../components/shop/Shop.css';
 
 const yarnColors = [
   { name: 'Crimson Red', hex: '#d6336c' },
@@ -16,11 +18,38 @@ const ProductDetails = ({ onAddToCart }) => {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const product = bouquetsData.find((item) => String(item.id) === String(id));
-
+  const [product, setProduct] = useState(
+    () => bouquetsData.find((item) => String(item.id) === String(id)) || null
+  );
+  const [loading, setLoading] = useState(true);
   const [selectedColor, setSelectedColor] = useState(yarnColors[0].name);
   const [giftNote, setGiftNote] = useState('');
   const [quantity, setQuantity] = useState(1);
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/products/${id}`);
+        const data = await res.json();
+        if (data.success && data.product) {
+          setProduct(data.product);
+        }
+      } catch {
+        // Keep fallback if found
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchProduct();
+  }, [id]);
+
+  if (loading && !product) {
+    return (
+      <div className="container py-5 text-center">
+        <p className="text-muted">Loading craft details...</p>
+      </div>
+    );
+  }
 
   if (!product) {
     return (

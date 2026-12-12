@@ -30,7 +30,7 @@ const Navbar = ({ cartCount = 0 }) => {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm py-3">
+    <nav className="navbar navbar-expand-lg navbar-light sticky-top glass-navbar py-3">
       <div className="container">
         <Link className="navbar-brand fw-bold fs-4 floral-brand" to="/">
           MyBouquet
@@ -38,27 +38,29 @@ const Navbar = ({ cartCount = 0 }) => {
 
         <div className="d-flex align-items-center order-lg-3 gap-3">
           <Link to="/cart" className="position-relative text-dark text-decoration-none fs-5">
-            🛒{customer ? (
-  <Link
-    to="/profile"
-    className="btn btn-sm btn-floral-outline rounded-pill px-3 fw-semibold"
-  >
-    Hi, {customer.name.split(' ')[0]}
-  </Link>
-) : (
-  <Link
-    to="/login"
-    className="btn btn-sm btn-floral-primary rounded-pill px-3 fw-semibold"
-  >
-    Login
-  </Link>
-)}
+            🛒
             {cartCount > 0 && (
               <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill floral-badge">
                 {cartCount}
               </span>
             )}
           </Link>
+
+          {customer ? (
+            <Link
+              to="/profile"
+              className="btn btn-sm btn-floral-outline rounded-pill px-3 fw-semibold"
+            >
+              Hi, {customer.name.split(' ')[0]}
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              className="btn btn-sm btn-floral-primary rounded-pill px-3 fw-semibold"
+            >
+              Login
+            </Link>
+          )}
 
           <button
             className="navbar-toggler border-0 shadow-none"
@@ -121,13 +123,13 @@ const Navbar = ({ cartCount = 0 }) => {
             <div className="input-group input-group-sm">
               <input
                 type="text"
-                className="form-control rounded-start-pill border-end-0 ps-3"
+                className="form-control rounded-start-pill border-end-0 ps-3 bg-white bg-opacity-75"
                 placeholder="Search wool roses, keychains..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
               <button
-                className="btn btn-outline-secondary rounded-end-pill border-start-0 pe-3"
+                className="btn btn-outline-secondary rounded-end-pill border-start-0 pe-3 bg-white bg-opacity-75"
                 type="submit"
               >
                 🔍

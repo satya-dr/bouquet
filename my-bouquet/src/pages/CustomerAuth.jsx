@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import Button from '../components/common/Button';
 
 const CustomerAuth = () => {
-  const [isSignup, setIsSignup] = useState(false);
+  const [mode, setMode] = useState('login');
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -12,8 +12,10 @@ const CustomerAuth = () => {
     password: '',
   });
   const [error, setError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const { loginCustomer, registerCustomer } = useAuth();
+  const { loginCustomer, registerCustomer, resetCustomerPassword } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectPath = location.state?.from || '/profile';
@@ -23,24 +25,47 @@ const CustomerAuth = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const switchMode = (newMode) => {
+    setMode(newMode);
+    setError('');
+    setSuccessMsg('');
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setSuccessMsg('');
+    setLoading(true);
 
-    if (isSignup) {
-      const res = registerCustomer(formData);
+    if (mode === 'forgot') {
+      const res = await resetCustomerPassword({
+        phone: formData.phone,
+        name: formData.name,
+        newPassword: formData.password,
+      });
+      setLoading(false);
+
       if (res.success) {
-        navigate(redirectPath);
+        setSuccessMsg(res.message);
+        setFormData((prev) => ({ ...prev, password: '' }));
+        setMode('login');
       } else {
         setError(res.message);
       }
+      return;
+    }
+
+    const res =
+      mode === 'signup'
+        ? await registerCustomer(formData)
+        : await loginCustomer(formData.phone, formData.password);
+
+    setLoading(false);
+
+    if (res.success) {
+      navigate(redirectPath);
     } else {
-      const res = loginCustomer(formData.phone, formData.password);
-      if (res.success) {
-        navigate(redirectPath);
-      } else {
-        setError(res.message);
-      }
+      setError(res.message);
     }
   };
 
@@ -53,31 +78,22 @@ const CustomerAuth = () => {
         >
           <div className="text-center mb-4">
             <h3 className="fw-bold floral-brand mb-1">
-              {isSignup ? 'Create Account' : 'Welcome Back'}
+              {mode === 'signup'
+                ? 'Create Account'
+                : mode === 'forgot'
+                ? 'Reset Password'
+                : 'Welcome Back'}
             </h3>
             <p className="text-muted small mb-0">
-              {isSignup
+              {mode === 'signup'
                 ? 'Sign up to save your delivery details & track wool orders'
+                : mode === 'forgot'
+                ? 'Verify your registered phone number & full name to set a new password'
                 : 'Log in to view your MyBouquet orders and saved address'}
             </p>
           </div>
 
           <form onSubmit={handleSubmit}>
-            {isSignup && (
-              <div className="mb-3">
-                <label className="form-label small fw-semibold">Full Name</label>
-                <input
-                  type="text"
-                  name="name"
-                  className="form-control rounded-3"
-                  placeholder="Enter your name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                />
-              </div>
-            )}
-
             <div className="mb-3">
               <label className="form-label small fw-semibold">Phone Number</label>
               <input
@@ -91,7 +107,24 @@ const CustomerAuth = () => {
               />
             </div>
 
-            {isSignup && (
+            {(mode === 'signup' || mode === 'forgot') && (
+              <div className="mb-3">
+                <label className="form-label small fw-semibold">
+                  {mode === 'forgot' ? 'Registered Full Name' : 'Full Name'}
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  className="form-control rounded-3"
+                  placeholder="Enter your full name"
+                  required
+                  value={formData.name}
+                  onChange={handleChange}
+                />
+              </div>
+            )}
+
+            {mode === 'signup' && (
               <div className="mb-3">
                 <label className="form-label small fw-semibold">Email (Optional)</label>
                 <input
@@ -105,40 +138,76 @@ const CustomerAuth = () => {
               </div>
             )}
 
-            <div className="mb-3">
-              <label className="form-label small fw-semibold">Password</label>
+            <div className="mb-2">
+              <label className="form-label small fw-semibold">
+                {mode === 'forgot' ? 'New Password' : 'Password'}
+              </label>
               <input
                 type="password"
                 name="password"
                 className="form-control rounded-3"
-                placeholder="Enter password"
+                placeholder={mode === 'forgot' ? 'Create a new password' : 'Enter password'}
                 required
                 value={formData.password}
                 onChange={handleChange}
               />
             </div>
 
-            {error && <p className="text-danger small mb-3">{error}</p>}
+            {mode === 'login' && (
+              <div className="text-end mb-3">
+                <button
+                  type="button"
+                  className="btn btn-link btn-sm p-0 floral-text fw-semibold text-decoration-none"
+                  onClick={() => switchMode('forgot')}
+                >
+                  Forgot Password?
+                </button>
+              </div>
+            )}
 
-            <Button type="submit" variant="primary" size="lg" className="w-100 mb-3">
-              {isSignup ? 'Sign Up' : 'Login'}
+            {error && <p className="text-danger small mb-3">{error}</p>}
+            {successMsg && <p className="text-success small fw-semibold mb-3">{successMsg}</p>}
+
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              className="w-100 mt-2 mb-3"
+              disabled={loading}
+            >
+              {loading
+                ? 'Please wait...'
+                : mode === 'signup'
+                ? 'Sign Up'
+                : mode === 'forgot'
+                ? 'Update Password'
+                : 'Login'}
             </Button>
           </form>
 
           <div className="text-center small">
-            <span className="text-muted">
-              {isSignup ? 'Already have an account? ' : "Don't have an account? "}
-            </span>
-            <button
-              type="button"
-              className="btn btn-link btn-sm p-0 floral-text fw-bold text-decoration-none"
-              onClick={() => {
-                setIsSignup(!isSignup);
-                setError('');
-              }}
-            >
-              {isSignup ? 'Login' : 'Sign Up'}
-            </button>
+            {mode === 'forgot' ? (
+              <button
+                type="button"
+                className="btn btn-link btn-sm p-0 floral-text fw-bold text-decoration-none"
+                onClick={() => switchMode('login')}
+              >
+                ← Back to Login
+              </button>
+            ) : (
+              <>
+                <span className="text-muted">
+                  {mode === 'signup' ? 'Already have an account? ' : "Don't have an account? "}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-link btn-sm p-0 floral-text fw-bold text-decoration-none"
+                  onClick={() => switchMode(mode === 'signup' ? 'login' : 'signup')}
+                >
+                  {mode === 'signup' ? 'Login' : 'Sign Up'}
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>
